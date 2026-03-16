@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI123 - 发现最好的AI工具</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #f5f5f7;
+            --bg-secondary: #ffffff;
+            --text-primary: #1d1d1f;
+            --text-secondary: #86868b;
+            --accent: #0071e3;
+            --accent-hover: #0077ed;
+            --border: #d2d2d7;
+            --shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.12);
+            --radius: 18px;
+            --radius-sm: 12px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .header-content {
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1d1d1f 0%, #434344 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+            white-space: nowrap;
+            position: absolute;
+            left: 32px;
+        }
+
+        .logo span {
+            color: var(--accent);
+            -webkit-text-fill-color: var(--accent);
+        }
+
+        /* Search in header */
+        .header-search {
+            position: relative;
+            width: 400px;
+        }
+
+        .search-box {
+            position: relative;
+            background: var(--bg-secondary);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .search-box:focus-within {
+            box-shadow: var(--shadow-hover);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            font-size: 20px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 16px 16px 16px 52px;
+            border: none;
+            background: transparent;
+            font-size: 16px;
+            font-family: inherit;
+            color: var(--text-primary);
+            border-radius: var(--radius);
+            outline: none;
+        }
+
+        .search-input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        /* Main Content */
+        .main-layout {
+            display: flex;
+            max-width: 1500px;
+            margin: 0 auto;
+            padding: 30px 40px 80px;
+            gap: 48px;
+        }
+
+        /* Sidebar - Fixed */
+        .sidebar {
+            width: 260px;
+            flex-shrink: 0;
+            position: sticky;
+            top: 80px;
+            height: fit-content;
+            max-height: calc(100vh - 100px);
+            overflow-y: auto;
+        }
+
+        .category-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px 20px;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--bg-secondary);
+            border: 1px solid transparent;
+        }
+
+        .nav-item:hover {
+            background: rgba(0, 113, 227, 0.05);
+            border-color: rgba(0, 113, 227, 0.1);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        .nav-item:nth-child(2).active {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            box-shadow: 0 4px 12px rgba(245, 87, 108, 0.3);
+        }
+
+        .nav-item:nth-child(3).active {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            box-shadow: 0 4px 12px rgba(79, 172, 254, 0.3);
+        }
+
+        .nav-item:nth-child(4).active {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            box-shadow: 0 4px 12px rgba(67, 233, 123, 0.3);
+        }
+
+        .nav-item:nth-child(5).active {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            box-shadow: 0 4px 12px rgba(250, 112, 154, 0.3);
+        }
+
+        .nav-item:nth-child(6).active {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: var(--text-primary);
+            box-shadow: 0 4px 12px rgba(168, 237, 234, 0.3);
+        }
+
+        .nav-item:nth-child(7).active {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            color: var(--text-primary);
+            box-shadow: 0 4px 12px rgba(255, 154, 158, 0.3);
+        }
+
+        .nav-icon {
+            font-size: 24px;
+            width: 28px;
+            text-align: center;
+        }
+
+        .nav-title {
+            font-size: 17px;
+            font-weight: 500;
+        }
+
+        main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        /* Category */
+        .category {
+            margin-bottom: 60px;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 28px;
+            padding-left: 4px;
+        }
+
+        .category-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .category:nth-child(2) .category-icon {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .category:nth-child(3) .category-icon {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .category:nth-child(4) .category-icon {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .category:nth-child(5) .category-icon {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        .category:nth-child(6) .category-icon {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        }
+
+        .category:nth-child(7) .category-icon {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+        }
+
+        .category-title {
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--text-primary);
+            letter-spacing: -0.3px;
+        }
+
+        /* Tools Grid */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .tool-card {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-sm);
+            padding: 24px;
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            border: 1px solid transparent;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(0, 113, 227, 0.1);
+        }
+
+        .tool-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background: var(--bg-primary);
+            overflow: hidden;
+            padding: 10px;
+        }
+
+        .tool-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .tool-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .tool-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .tool-desc {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .tool-arrow {
+            color: var(--text-secondary);
+            opacity: 0;
+            transition: all 0.3s ease;
+            font-size: 18px;
+        }
+
+        .tool-card:hover .tool-arrow {
+            opacity: 1;
+            transform: translateX(4px);
+        }
+
+        /* No Results */
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+            display: none;
+        }
+
+        .no-results.show {
+            display: block;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 50px 32px;
+            color: var(--text-secondary);
+            font-size: 15px;
+            border-top: 1px solid var(--border);
+            margin-top: 30px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 16px;
+                padding: 18px 24px;
+            }
+
+            .logo {
+                font-size: 26px;
+            }
+
+            .header-search {
+                width: 100%;
+            }
+
+            .main-layout {
+                flex-direction: column;
+                padding: 20px 24px 50px;
+            }
+
+            .sidebar {
+                width: 100%;
+                position: static;
+                max-height: none;
+            }
+
+            .category-nav {
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .nav-item {
+                padding: 12px 16px;
+            }
+
+            .nav-title {
+                font-size: 15px;
+            }
+
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .category-title {
+                font-size: 24px;
+            }
+
+            .tool-name {
+                font-size: 17px;
+            }
+
+            .tool-desc {
+                font-size: 14px;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">AI<span>123</span></div>
+            <div class="header-search">
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" class="search-input" id="searchInput" placeholder="搜索 AI 工具...">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-layout">
+        <!-- 左侧导航 -->
+        <aside class="sidebar">
+            <nav class="category-nav">
+                <div class="nav-item active" data-category="chat">
+                    <span class="nav-icon">💬</span>
+                    <span class="nav-title">AI聊天助手</span>
+                </div>
+                <div class="nav-item" data-category="image">
+                    <span class="nav-icon">🎨</span>
+                    <span class="nav-title">AI图像工具</span>
+                </div>
+                <div class="nav-item" data-category="video">
+                    <span class="nav-icon">🎬</span>
+                    <span class="nav-title">AI视频工具</span>
+                </div>
+                <div class="nav-item" data-category="writing">
+                    <span class="nav-icon">✍️</span>
+                    <span class="nav-title">AI写作工具</span>
+                </div>
+                <div class="nav-item" data-category="office">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-title">AI办公工具</span>
+                </div>
+                <div class="nav-item" data-category="code">
+                    <span class="nav-icon">💻</span>
+                    <span class="nav-title">AI编程工具</span>
+                </div>
+                <div class="nav-item" data-category="agent">
+                    <span class="nav-icon">🤖</span>
+                    <span class="nav-title">AI智能体</span>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- 右侧内容 -->
+        <main id="mainContent">
+            <!-- AI聊天助手 - 国内优先 -->
+            <section class="category" data-category="chat">
+                <div class="category-header">
+                    <div class="category-icon">💬</div>
+                    <h2 class="category-title">AI聊天助手</h2>
+                </div>
+                <div class="tools-grid">
+                    <a href="https://www.doubao.com" target="_blank" class="tool-card" data-name="豆包">
+                        <div class="tool-icon"><img src="https://favicon.im/doubao.com?larger=true" alt="豆包"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">豆包</div>
+                            <div class="tool-desc">字节跳动推出的AI助手，智能对话助手，办公创作全能</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://xinghuo.xfyun.cn" target="_blank" class="tool-card" data-name="讯飞星火">
+                        <div class="tool-icon"><img src="https://favicon.im/xinghuo.xfyun.cn?larger=true" alt="讯飞星火"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">讯飞星火</div>
+                            <div class="tool-desc">科大讯飞的AI智能助手，免费PPT生成、深度研究</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://yuanbao.tencent.com" target="_blank" class="tool-card" data-name="腾讯元宝">
+                        <div class="tool-icon"><img src="https://favicon.im/yuanbao.tencent.com?larger=true" alt="腾讯元宝"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">腾讯元宝</div>
+                            <div class="tool-desc">腾讯推出的免费AI智能助手</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://kimi.moonshot.cn" target="_blank" class="tool-card" data-name="Kimi">
+                        <div class="tool-icon"><img src="https://favicon.im/kimi.moonshot.cn?larger=true" alt="Kimi"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">Kimi智能助手</div>
+                            <div class="tool-desc">月之暗面推出的AI智能助手，支持超长文本输入</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://chat.deepseek.com" target="_blank" class="tool-card" data-name="DeepSeek">
+                        <div class="tool-icon"><img src="https://favicon.im/deepseek.com?larger=true" alt="DeepSeek"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">DeepSeek</div>
+                            <div class="tool-desc">幻方量化推出的AI智能助手和开源大模型</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://tongyi.aliyun.com" target="_blank" class="tool-card" data-name="通义千问">
+                        <div class="tool-icon"><img src="https://favicon.im/tongyi.aliyun.com?larger=true" alt="通义千问"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">通义千问</div>
+                            <div class="tool-desc">阿里云的AI大模型，全能AI助手，基于Qwen模型</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://yiyan.baidu.com" target="_blank" class="tool-card" data-name="文心一言">
+                        <div class="tool-icon"><img src="https://favicon.im/yiyan.baidu.com?larger=true" alt="文心一言"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">文心一言</div>
+                            <div class="tool-desc">百度推出的基于文心大模型的AI智能助手，中文知识丰富</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://chatglm.cn" target="_blank" class="tool-card" data-name="智谱清言">
+                        <div class="tool-icon"><img src="https://favicon.im/chatglm.cn?larger=true" alt="智谱清言"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">智谱清言</div>
+                            <div class="tool-desc">清华智谱AI，全能AI助手，开源模型ChatGLM</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://chat.openai.com" target="_blank" class="tool-card" data-name="ChatGPT">
+                        <div class="tool-icon"><img src="https://favicon.im/openai.com?larger=true" alt="ChatGPT"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">ChatGPT</div>
+                            <div class="tool-desc">OpenAI推出的AI聊天机器人，最强大的对话模型</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://claude.ai" target="_blank" class="tool-card" data-name="Claude">
+                        <div class="tool-icon"><img src="https://favicon.im/claude.ai?larger=true" alt="Claude"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">Claude</div>
+                            <div class="tool-desc">Anthropic公司推出的对话式AI智能助手，擅长长文本和深度分析</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://gemini.google.com" target="_blank" class="tool-card" data-name="Gemini">
+                        <div class="tool-icon"><img src="https://favicon.im/gemini.google.com?larger=true" alt="Gemini"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">Gemini</div>
+                            <div class="tool-desc">Google推出的AI聊天对话机器人Gemini，整合搜索能力</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://grok.x.ai" target="_blank" class="tool-card" data-name="Grok">
+                        <div class="tool-icon"><img src="https://favicon.im/x.ai?larger=true" alt="Grok"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">Grok</div>
+                            <div class="tool-desc">马斯克旗下xAI推出的人工智能助手</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- AI图像工具 - 国内优先 -->
+            <section class="category" data-category="image">
+                <div class="category-header">
+                    <div class="category-icon">🎨</div>
+                    <h2 class="category-title">AI图像工具</h2>
+                </div>
+                <div class="tools-grid">
+                    <a href="https://www.liblib.art" target="_blank" class="tool-card" data-name="LiblibAI">
+                        <div class="tool-icon"><img src="https://favicon.im/liblib.art?larger=true" alt="LiblibAI"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">LiblibAI·哩布哩布</div>
+                            <div class="tool-desc">国内领先的AI图像创作平台和模型分享社区</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://tongyi.aliyun.com/wanxiang" target="_blank" class="tool-card" data-name="通义万相">
+                        <div class="tool-icon"><img src="https://favicon.im/tongyi.aliyun.com?larger=true" alt="通义万相"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">通义万相</div>
+                            <div class="tool-desc">阿里推出的AI创意内容生成平台</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://klingai.com" target="_blank" class="tool-card" data-name="可灵AI">
+                        <div class="tool-icon"><img src="https://favicon.im/klingai.com?larger=true" alt="可灵AI"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">可灵AI</div>
+                            <div class="tool-desc">快手推出的AI图像和视频创作平台</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://jimeng.jianying.com" target="_blank" class="tool-card" data-name="即梦AI">
+                        <div class="tool-icon"><img src="https://favicon.im/jianying.com?larger=true" alt="即梦AI"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">即梦AI</div>
+                            <div class="tool-desc">一站式AI视频、图片、数字人创作工具</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://www.gaoding.com" target="_blank" class="tool-card" data-name="稿定AI">
+                        <div class="tool-icon"><img src="https://favicon.im/gaoding.com?larger=true" alt="稿定AI"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">稿定AI</div>
+                            <div class="tool-desc">一站式AI设计工具集，免费AI绘图、图片转AI绘画、AI抠图消除</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://www.designkit.cn" target="_blank" class="tool-card" data-name="美图设计室">
+                        <div class="tool-icon"><img src="https://favicon.im/designkit.cn?larger=true" alt="美图设计室"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">美图设计室</div>
+                            <div class="tool-desc">美图秀秀推出的AI图像创作和设计平台</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://www.midjourney.com" target="_blank" class="tool-card" data-name="Midjourney">
+                        <div class="tool-icon"><img src="https://favicon.im/midjourney.com?larger=true" alt="Midjourney"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">Midjourney</div>
+                            <div class="tool-desc">顶级AI绘画工具，艺术风格独特的AI图像和插画生成工具</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://openai.com/dall-e" target="_blank" class="tool-card" data-name="DALL-E">
+                        <div class="tool-icon"><img src="https://favicon.im/openai.com?larger=true" alt="DALL-E"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">DALL-E</div>
+                            <div class="tool-desc">OpenAI的图像生成模型，文本理解精准</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://stability.ai" target="_blank" class="tool-card" data-name="Stable Diffusion">
+                        <div class="tool-icon"><img src="https://favicon.im/stability.ai?larger=true" alt="Stable Diffusion"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">Stable Diffusion</div>
+                            <div class="tool-desc">StabilityAI推出的开源图像生成模型，可本地部署</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://www.remove.bg" target="_blank" class="tool-card" data-name="Remove.bg">
+                        <div class="tool-icon"><img src="https://favicon.im/remove.bg?larger=true" alt="Remove.bg"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">Remove.bg</div>
+                            <div class="tool-desc">AI自动抠图，去除背景</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://www.canva.com" target="_blank" class="tool-card" data-name="Canva AI">
+                        <div class="tool-icon"><img src="https://favicon.im/canva.com?larger=true" alt="Canva"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">Canva AI</div>
+                            <div class="tool-desc">设计平台的AI功能集成</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://civitai.com" target="_blank" class="tool-card" data-name="Civitai">
+                        <div class="tool-icon"><img src="https://favicon.im/civitai.com?larger=true" alt="Civitai"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">Civitai</div>
+                            <div class="tool-desc">免费的AI图像绘画作品和模型分享平台和社区</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- AI视频工具 - 国内优先 -->
+            <section class="category" data-category="video">
+                <div class="category-header">
+                    <div class="category-icon">🎬</div>
+                    <h2 class="category-title">AI视频工具</h2>
+                </div>
+                <div class="tools-grid">
+                    <a href="https://klingai.com" target="_blank" class="tool-card" data-name="可灵AI视频">
+                        <div class="tool-icon"><img src="https://favicon.im/klingai.com?larger=true" alt="可灵AI视频"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">可灵AI视频</div>
+                            <div class="tool-desc">快手推出的AI视频生成工具</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://jimeng.jianying.com" target="_blank" class="tool-card" data-name="即梦AI视频">
+                        <div class="tool-icon"><img src="https://favicon.im/jianying.com?larger=true" alt="即梦AI视频"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">即梦AI视频</div>
+                            <div class="tool-desc">剪映推出的一站式AI视频、图片、数字人创作工具</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://hailuoai.video" target="_blank" class="tool-card" data-name="海螺视频">
+                        <div class="tool-icon"><img src="https://favicon.im/hailuoai.video?larger=true" alt="海螺视频"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">海螺视频</div>
+                            <div class="tool-desc">MiniMax公司推出的AI视频生成工具</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://www.virbo.com" target="_blank" class="tool-card" data-name="蝉镜">
+                        <div class="tool-icon"><img src="https://favicon.im/virbo.com?larger=true" alt="蝉镜"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">蝉镜</div>
+                            <div class="tool-desc">AI数字人视频生成平台</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://www.vidu.com" target="_blank" class="tool-card" data-name="Vidu">
+                        <div class="tool-icon"><img src="https://favicon.im/vidu.com?larger=true" alt="Vidu"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">Vidu</div>
+                            <div class="tool-desc">生数科技推出的AI视频生成大模型</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://www.youyan.com" target="_blank" class="tool-card" data-name="有言">
+                        <div class="tool-icon"><img src="https://favicon.im/youyan.com?larger=true" alt="有言"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">有言</div>
+                            <div class="tool-desc">一站式AI视频创作和3D数字人生成平台</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://www.liblib.art/video" target="_blank" class="tool-card" data-name="LiblibAI视频">
+                        <div class="tool-icon"><img src="https://favicon.im/liblib.art?larger=true" alt="LiblibAI视频"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">LiblibAI视频</div>
+                            <div class="tool-desc">一站式AI内容创作生成平台</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://runwayml.com" target="_blank" class="tool-card" data-name="Runway">
+                        <div class="tool-icon"><img src="https://favicon.im/runwayml.com?larger=true" alt="Runway"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">Runway</div>
+                            <div class="tool-desc">AI视频编辑和生成平台，Gen-2视频生成</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://pika.art" target="_blank" class="tool-card" data-name="Pika">
+                        <div class="tool-icon"><img src="https://favicon.im/pika.art?larger=true" alt="Pika"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">Pika</div>
+                            <div class="tool-desc">文本/图像生成视频，简单易用</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://www.heygen.com" target="_blank" class="tool-card" data-name="HeyGen">
+                        <div class="tool-icon"><img src="https://favicon.im/heygen.com?larger=true" alt="HeyGen"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">HeyGen</div>
+                            <div class="tool-desc">专业的AI数字人视频创作平台</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://openai.com/sora" target="_blank" class="tool-card" data-name="Sora">
+                        <div class="tool-icon"><img src="https://favicon.im/openai.com?larger=true" alt="Sora"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">Sora</div>
+                            <div class="tool-desc">OpenAI推出的AI视频生成模型</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://www.synthesia.io" target="_blank" class="tool-card" data-name="Synthesia">
+                        <div class="tool-icon"><img src="https://favicon.im/synthesia.io?larger=true" alt="Synthesia"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">Synthesia</div>
+                            <div class="tool-desc">企业级AI视频制作，数字人演示</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- AI写作工具 - 国内优先 -->
+            <section class="category" data-category="writing">
+                <div class="category-header">
+                    <div class="category-icon">✍️</div>
+                    <h2 class="category-title">AI写作工具</h2>
+                </div>
+                <div class="tools-grid">
+                    <a href="https://ibiling.cn" target="_blank" class="tool-card" data-name="笔灵AI写作">
+                        <div class="tool-icon"><img src="https://favicon.im/ibiling.cn?larger=true" alt="笔灵AI写作"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">笔灵AI写作</div>
+                            <div class="tool-desc">600+写作模板、AI一键生成论文/小说，论文降重降AI</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://miaobi.xinhuaskl.com" target="_blank" class="tool-card" data-name="新华妙笔">
+                        <div class="tool-icon"><img src="https://favicon.im/xinhuaskl.com?larger=true" alt="新华妙笔"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">新华妙笔</div>
+                            <div class="tool-desc">新华社推出的体制内办公学习平台</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://zw.xfyun.cn" target="_blank" class="tool-card" data-name="讯飞绘文">
+                        <div class="tool-icon"><img src="https://favicon.im/xfyun.cn?larger=true" alt="讯飞绘文"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">讯飞绘文</div>
+                            <div class="tool-desc">免费AI写作工具，5分钟生成一篇原创稿</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://www.notion.so" target="_blank" class="tool-card" data-name="Notion AI">
+                        <div class="tool-icon"><img src="https://favicon.im/notion.so?larger=true" alt="Notion AI"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">Notion AI</div>
+                            <div class="tool-desc">Notion内置AI，写作、总结、翻译</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://www.grammarly.com" target="_blank" class="tool-card" data-name="Grammarly">
+                        <div class="tool-icon"><img src="https://favicon.im/grammarly.com?larger=true" alt="Grammarly"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">Grammarly</div>
+                            <div class="tool-desc">语法检查和写作改进工具</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://www.jasper.ai" target="_blank" class="tool-card" data-name="Jasper">
+                        <div class="tool-icon"><img src="https://favicon.im/jasper.ai?larger=true" alt="Jasper"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">Jasper</div>
+                            <div class="tool-desc">营销文案AI，企业级写作助手</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://writesonic.com" target="_blank" class="tool-card" data-name="Writesonic">
+                        <div class="tool-icon"><img src="https://favicon.im/writesonic.com?larger=true" alt="Writesonic"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">Writesonic</div>
+                            <div class="tool-desc">多功能AI写作工具，SEO优化</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://www.copy.ai" target="_blank" class="tool-card" data-name="Copy.ai">
+                        <div class="tool-icon"><img src="https://favicon.im/copy.ai?larger=true" alt="Copy.ai"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">Copy.ai</div>
+                            <div class="tool-desc">营销和销售文案生成</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- AI办公工具 - 国内优先 -->
+            <section class="category" data-category="office">
+                <div class="category-header">
+                    <div class="category-icon">📊</div>
+                    <h2 class="category-title">AI办公工具</h2>
+                </div>
+                <div class="tools-grid">
+                    <a href="https://www.aippt.cn" target="_blank" class="tool-card" data-name="AiPPT">
+                        <div class="tool-icon"><img src="https://favicon.im/aippt.cn?larger=true" alt="AiPPT"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">AiPPT</div>
+                            <div class="tool-desc">AI快速生成高质量PPT</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://www.coze.cn" target="_blank" class="tool-card" data-name="扣子PPT">
+                        <div class="tool-icon"><img src="https://favicon.im/coze.cn?larger=true" alt="扣子PPT"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">扣子PPT</div>
+                            <div class="tool-desc">免费一键生成精美PPT</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://kimi.moonshot.cn/ppt" target="_blank" class="tool-card" data-name="Kimi PPT助手">
+                        <div class="tool-icon"><img src="https://favicon.im/moonshot.cn?larger=true" alt="Kimi PPT助手"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">Kimi PPT助手</div>
+                            <div class="tool-desc">Kimi全新自研的PPT助手，一键生成PPT</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://zhiwen.xfyun.cn" target="_blank" class="tool-card" data-name="讯飞智文">
+                        <div class="tool-icon"><img src="https://favicon.im/xfyun.cn?larger=true" alt="讯飞智文"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">讯飞智文</div>
+                            <div class="tool-desc">一键生成PPT和Word</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://metaso.cn" target="_blank" class="tool-card" data-name="秘塔AI搜索">
+                        <div class="tool-icon"><img src="https://favicon.im/metaso.cn?larger=true" alt="秘塔AI搜索"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">秘塔AI搜索</div>
+                            <div class="tool-desc">最好用的AI搜索工具，没有广告，直达结果</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://www.islide.cc" target="_blank" class="tool-card" data-name="iSlide AIPPT">
+                        <div class="tool-icon"><img src="https://favicon.im/islide.cc?larger=true" alt="iSlide AIPPT"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">iSlide AIPPT</div>
+                            <div class="tool-desc">AI一键设计精美PPT，只需一句标题</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://gamma.app" target="_blank" class="tool-card" data-name="Gamma">
+                        <div class="tool-icon"><img src="https://favicon.im/gamma.app?larger=true" alt="Gamma"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">Gamma</div>
+                            <div class="tool-desc">AI幻灯片演示生成工具，替代PPT</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://www.perplexity.ai" target="_blank" class="tool-card" data-name="Perplexity">
+                        <div class="tool-icon"><img src="https://favicon.im/perplexity.ai?larger=true" alt="Perplexity"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">Perplexity</div>
+                            <div class="tool-desc">AI搜索引擎，带引用的回答</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- AI编程工具 - 国内优先 -->
+            <section class="category" data-category="code">
+                <div class="category-header">
+                    <div class="category-icon">💻</div>
+                    <h2 class="category-title">AI编程工具</h2>
+                </div>
+                <div class="tools-grid">
+                    <a href="https://www.trae.ai" target="_blank" class="tool-card" data-name="Trae">
+                        <div class="tool-icon"><img src="https://favicon.im/trae.ai?larger=true" alt="Trae"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">Trae</div>
+                            <div class="tool-desc">字节跳动的AI IDE，内置Claude和GPT</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://github.com/features/copilot" target="_blank" class="tool-card" data-name="GitHub Copilot">
+                        <div class="tool-icon"><img src="https://favicon.im/github.com?larger=true" alt="GitHub Copilot"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">GitHub Copilot</div>
+                            <div class="tool-desc">GitHub和OpenAI合作的AI编程助手</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://cursor.sh" target="_blank" class="tool-card" data-name="Cursor">
+                        <div class="tool-icon"><img src="https://favicon.im/cursor.sh?larger=true" alt="Cursor"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">Cursor</div>
+                            <div class="tool-desc">AI原生代码编辑器，基于VS Code</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://www.codeium.com" target="_blank" class="tool-card" data-name="Codeium">
+                        <div class="tool-icon"><img src="https://favicon.im/codeium.com?larger=true" alt="Codeium"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">Codeium</div>
+                            <div class="tool-desc">免费的AI代码补全工具，速度极快</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://www.tabnine.com" target="_blank" class="tool-card" data-name="Tabnine">
+                        <div class="tool-icon"><img src="https://favicon.im/tabnine.com?larger=true" alt="Tabnine"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">Tabnine</div>
+                            <div class="tool-desc">智能代码补全，支持私有化部署</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://sourcegraph.com/cody" target="_blank" class="tool-card" data-name="Cody">
+                        <div class="tool-icon"><img src="https://favicon.im/sourcegraph.com?larger=true" alt="Cody"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">Cody</div>
+                            <div class="tool-desc">Sourcegraph的AI编程助手</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- AI智能体 - 国内优先 -->
+            <section class="category" data-category="agent">
+                <div class="category-header">
+                    <div class="category-icon">🤖</div>
+                    <h2 class="category-title">AI智能体</h2>
+                </div>
+                <div class="tools-grid">
+                    <a href="https://www.coze.cn" target="_blank" class="tool-card" data-name="扣子">
+                        <div class="tool-icon"><img src="https://favicon.im/coze.cn?larger=true" alt="扣子"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">扣子</div>
+                            <div class="tool-desc">免费全能的AI办公智能体</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://maas.xfyun.cn" target="_blank" class="tool-card" data-name="讯飞星辰Agent">
+                        <div class="tool-icon"><img src="https://favicon.im/xfyun.cn?larger=true" alt="讯飞星辰Agent"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">讯飞星辰Agent</div>
+                            <div class="tool-desc">科大讯飞推出的AI智能体开发平台</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://flowith.io" target="_blank" class="tool-card" data-name="Flowith">
+                        <div class="tool-icon"><img src="https://favicon.im/flowith.io?larger=true" alt="Flowith"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">Flowith</div>
+                            <div class="tool-desc">一站式使用GPT-5、Claude、Gemini</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://www.manus.im" target="_blank" class="tool-card" data-name="Manus">
+                        <div class="tool-icon"><img src="https://favicon.im/manus.im?larger=true" alt="Manus"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">Manus</div>
+                            <div class="tool-desc">蝴蝶效应公司推出的首款自主通用AI Agent</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://www.genspark.ai" target="_blank" class="tool-card" data-name="Genspark">
+                        <div class="tool-icon"><img src="https://favicon.im/genspark.ai?larger=true" alt="Genspark"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">Genspark</div>
+                            <div class="tool-desc">通用AI智能体，您的一站式AI工作空间</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                    <a href="https://atoms.com" target="_blank" class="tool-card" data-name="Atoms">
+                        <div class="tool-icon"><img src="https://favicon.im/atoms.com?larger=true" alt="Atoms"></div>
+                        <div class="tool-info">
+                            <div class="tool-name">Atoms</div>
+                            <div class="tool-desc">第一支自动构建真实业务的AI团队</div>
+                        </div>
+                        <span class="tool-arrow">→</span>
+                    </a>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="no-results" id="noResults">
+        <p>未找到匹配的 AI 工具，试试其他关键词？</p>
+    </div>
+
+    <footer>
+        <p>AI123 - 发现最好的 AI 工具 | 让 AI 提升你的工作效率</p>
+    </footer>
+
+    <script>
+        // Category navigation
+        const navItems = document.querySelectorAll('.nav-item');
+        const categories = document.querySelectorAll('.category');
+        const searchInput = document.getElementById('searchInput');
+        const noResults = document.getElementById('noResults');
+        const toolCards = document.querySelectorAll('.tool-card');
+
+        // Show only selected category
+        function showCategory(categoryName) {
+            categories.forEach(cat => {
+                if (cat.dataset.category === categoryName) {
+                    cat.style.display = 'block';
+                } else {
+                    cat.style.display = 'none';
+                }
+            });
+        }
+
+        // Navigation click
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                // Update active state
+                navItems.forEach(nav => nav.classList.remove('active'));
+                item.classList.add('active');
+                
+                // Show corresponding category
+                const category = item.dataset.category;
+                showCategory(category);
+                
+                // Clear search
+                searchInput.value = '';
+                noResults.classList.remove('show');
+            });
+        });
+
+        // Show first category by default
+        showCategory('chat');
+
+        // Search functionality
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase().trim();
+            let hasResults = false;
+
+            if (query === '') {
+                // Show current category
+                const activeNav = document.querySelector('.nav-item.active');
+                if (activeNav) {
+                    showCategory(activeNav.dataset.category);
+                }
+                noResults.classList.remove('show');
+                return;
+            }
+
+            // Show all categories during search
+            categories.forEach(cat => cat.style.display = 'block');
+
+            toolCards.forEach(card => {
+                const name = card.dataset.name.toLowerCase();
+                const desc = card.querySelector('.tool-desc').textContent.toLowerCase();
+                
+                if (name.includes(query) || desc.includes(query)) {
+                    card.style.display = 'flex';
+                    hasResults = true;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            // Hide empty categories
+            categories.forEach(category => {
+                const visibleCards = category.querySelectorAll('.tool-card[style="display: flex;"], .tool-card:not([style*="display: none"])');
+                category.style.display = visibleCards.length > 0 ? 'block' : 'none';
+            });
+
+            if (hasResults) {
+                noResults.classList.remove('show');
+            } else {
+                noResults.classList.add('show');
+            }
+        });
+    </script>
+</body>
+</html>
