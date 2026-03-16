@@ -1,7 +1,7 @@
 {
   "meta": {
-    "lastTouchedVersion": "2026.3.2",
-    "lastTouchedAt": "2026-03-06T11:48:20.745Z"
+    "lastTouchedVersion": "2026.3.8",
+    "lastTouchedAt": "2026-03-10T16:25:37.723Z"
   },
   "wizard": {
     "lastRunAt": "2026-02-05T16:16:05.545Z",
@@ -210,6 +210,20 @@
     "restart": true,
     "ownerDisplay": "raw"
   },
+  "channels": {
+    "feishu": {
+      "allowFrom": [],
+      "appId": "cli_a93a849f74b85bd8",
+      "appSecret": "h2FcajvkNwr13NdcYl7BJgNlkEnJw4gT",
+      "connectionMode": "websocket",
+      "dmPolicy": "pairing",
+      "domain": "feishu",
+      "enabled": true,
+      "groupAllowFrom": [],
+      "groupPolicy": "open",
+      "requireMention": true
+    }
+  },
   "gateway": {
     "port": 5000,
     "mode": "local",
@@ -223,7 +237,7 @@
     },
     "auth": {
       "mode": "token",
-      "token": "7a9649c9-2510-42d9-a035-0d6d5088730c"
+      "token": "b485671a-6a7a-4d9d-af8e-d4f416a66d3b"
     },
     "trustedProxies": [
       "::1",
@@ -260,7 +274,7 @@
         "enabled": false
       },
       "blogwatcher": {
-        "enabled": false
+        "enabled": true
       },
       "blucli": {
         "enabled": false
@@ -305,7 +319,7 @@
         "enabled": false
       },
       "openai-image-gen": {
-        "enabled": false
+        "enabled": true
       },
       "openai-whisper": {
         "enabled": false
@@ -330,10 +344,16 @@
       },
       "wacli": {
         "enabled": false
+      },
+      "coding-agent": {
+        "enabled": true
       }
     }
   },
   "plugins": {
+    "allow": [
+      "feishu-openclaw-plugin"
+    ],
     "entries": {
       "feishu": {
         "enabled": false
@@ -356,23 +376,6 @@
         "resolvedAt": "2026-03-06T11:48:07.767Z",
         "installedAt": "2026-03-06T11:48:19.178Z"
       }
-    },
-    "allow": [
-      "feishu-openclaw-plugin"
-    ]
-  },
-  "channels": {
-    "feishu": {
-      "enabled": false,
-      "appId": "",
-      "appSecret": "",
-      "domain": "feishu",
-      "connectionMode": "websocket",
-      "requireMention": true,
-      "dmPolicy": "pairing",
-      "groupPolicy": "open",
-      "allowFrom": [],
-      "groupAllowFrom": []
     }
   }
 }
